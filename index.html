@@ -1,1 +1,111 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N1XRoS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div id="os">
+
+<header class="status">
+  <span id="status-time">09:41</span>
+  <span>▮▮▮　⌁　▰</span>
+</header>
+
+<section id="lock" class="lock">
+  <p id="lock-date">Mittwoch</p>
+  <h1 id="lock-clock">09:41</h1>
+  <button id="unlock">Entsperren ↑</button>
+</section>
+
+<section id="home" class="home hidden">
+
+  <div class="top">
+    <div>
+      <small>DEIN SMARTPHONE</small>
+      <h1>N1XRoS</h1>
+    </div>
+    <button id="control-open">☰</button>
+  </div>
+
+  <div class="widgets">
+    <div class="widget">
+      <small>UHR</small>
+      <h2 id="widget-clock">09:41</h2>
+      <span id="widget-date">Heute</span>
+    </div>
+    <div class="widget">
+      <small>WILLKOMMEN</small>
+      <h3>Welcome to N1XRoS</h3>
+      <span>Version 1.0</span>
+    </div>
+  </div>
+
+  <h3 class="section-title">DEINE APPS</h3>
+
+  <div class="apps" id="app-grid">
+    <button data-app="phone"><i class="green">☎</i>Telefon</button>
+    <button data-app="messages"><i class="green">●</i>Nachrichten</button>
+    <button data-app="photos"><i class="multi">✿</i>Fotos</button>
+    <button data-app="camera"><i class="dark">◉</i>Kamera</button>
+    <button data-app="settings"><i class="gray">⚙</i>Einstellungen</button>
+    <button data-app="calendar"><i class="white">16</i>Kalender</button>
+    <button data-app="notes"><i class="yellow">▤</i>Notizen</button>
+    <button data-app="calculator"><i class="dark">＋</i>Rechner</button>
+    <button data-app="safari"><i class="blue">◉</i>Safari</button>
+    <button data-app="music"><i class="pink">♫</i>Musik</button>
+    <button data-app="clock"><i class="dark">◷</i>Uhr</button>
+    <button data-app="files"><i class="blue">▣</i>Dateien</button>
+  </div>
+
+  <div class="dock">
+    <button data-app="phone">☎</button>
+    <button data-app="safari">◉</button>
+    <button data-app="messages">●</button>
+    <button data-app="music">♫</button>
+  </div>
+
+  <button id="lock-again" class="indicator"></button>
+</section>
+
+<section id="app-screen" class="app-screen hidden">
+  <div class="app-header">
+    <button id="app-back">‹ Home</button>
+    <strong id="app-title">App</strong>
+  </div>
+  <div id="app-content"></div>
+  <button id="app-home" class="indicator"></button>
+</section>
+
+<section id="control-center" class="control hidden">
+  <div class="control-header">
+    <h2>Kontrollzentrum</h2>
+    <button id="control-close">✕</button>
+  </div>
+  <div class="control-grid">
+    <button data-toggle="WLAN">⌁ WLAN</button>
+    <button data-toggle="Bluetooth">ᛒ Bluetooth</button>
+    <button data-toggle="Flugmodus">✈ Flugmodus</button>
+    <button data-toggle="Fokus">☾ Fokus</button>
+  </div>
+  <label>Helligkeit
+    <input id="brightness" type="range" min="50" max="120" value="100">
+  </label>
+  <label>Lautstärke
+    <input type="range" min="0" max="100" value="65">
+  </label>
+  <button id="control-settings">Einstellungen</button>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
