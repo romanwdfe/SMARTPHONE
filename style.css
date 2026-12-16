@@ -3,12 +3,27 @@
   box-sizing: border-box;
 }
 
+:root {
+  --glass: #ffffff20;
+  --glass-border: #ffffff35;
+  --blue: #3478f6;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: white;
   background: #10152b;
   overflow: hidden;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
 }
 
 #os {
@@ -21,6 +36,23 @@ body {
     radial-gradient(ellipse at 85% 30%, #8373df, transparent 40%),
     radial-gradient(ellipse at 50% 100%, #194e9a, transparent 55%),
     linear-gradient(140deg, #10264c, #11152f);
+  transition: background .4s, filter .2s;
+}
+
+#os.wallpaper-blue {
+  background: linear-gradient(140deg, #10264c, #2866a9, #11152f);
+}
+
+#os.wallpaper-purple {
+  background: linear-gradient(140deg, #30165d, #8152b8, #15152f);
+}
+
+#os.wallpaper-sunset {
+  background: linear-gradient(140deg, #a94c4c, #e99b62, #392451);
+}
+
+#os.wallpaper-dark {
+  background: linear-gradient(140deg, #080b14, #252b3a, #10111a);
 }
 
 .status {
@@ -56,12 +88,6 @@ body {
   font-size: 20px;
 }
 
-button {
-  cursor: pointer;
-  font-family: inherit;
-  color: inherit;
-}
-
 #unlock {
   border: 1px solid #ffffff55;
   border-radius: 30px;
@@ -71,12 +97,19 @@ button {
   backdrop-filter: blur(20px);
 }
 
+#unlock:hover {
+  background: #ffffff40;
+}
+
 .home {
   position: absolute;
   inset: 45px 0 0;
   padding: 15px 6% 25px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff50 transparent;
 }
 
 .hidden {
@@ -87,6 +120,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .top h1 {
@@ -112,7 +146,8 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
 }
 
 .widget {
@@ -145,16 +180,41 @@ button {
   opacity: .7;
 }
 
+#app-search {
+  width: 100%;
+  flex-shrink: 0;
+  padding: 13px 17px;
+  margin: 0 0 18px;
+  border: 1px solid #ffffff35;
+  border-radius: 15px;
+  background: #ffffff22;
+  color: white;
+  outline: none;
+  backdrop-filter: blur(20px);
+}
+
+#app-search::placeholder {
+  color: #ffffffa0;
+}
+
+#app-search:focus {
+  border-color: #ffffff90;
+  background: #ffffff30;
+}
+
 .section-title {
   font-size: 11px;
   letter-spacing: 2px;
   margin-bottom: 17px;
+  flex-shrink: 0;
 }
 
 .apps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 19px 8px;
+  padding-bottom: 25px;
+  flex-shrink: 0;
 }
 
 .apps button {
@@ -165,6 +225,11 @@ button {
   align-items: center;
   gap: 7px;
   font-size: 11px;
+  min-width: 0;
+}
+
+.apps button:hover i {
+  transform: translateY(-4px) scale(1.05);
 }
 
 .apps i {
@@ -176,6 +241,7 @@ button {
   font-style: normal;
   font-size: 27px;
   box-shadow: 0 7px 18px #0004;
+  transition: transform .2s;
 }
 
 .green { background: linear-gradient(145deg,#65e69b,#07965c); }
@@ -186,6 +252,9 @@ button {
 .yellow { background: linear-gradient(145deg,#ffe27c,#f4a927); color:#744b0b; }
 .blue { background: linear-gradient(145deg,#77c9ff,#2875e6); }
 .pink { background: linear-gradient(145deg,#ff9cb8,#e63e78); }
+.red { background: linear-gradient(145deg,#ff7777,#d72845); }
+.purple { background: linear-gradient(145deg,#c59cff,#7144c9); }
+.orange { background: linear-gradient(145deg,#ffc36d,#ed7930); }
 
 .dock {
   margin-top: auto;
@@ -193,6 +262,7 @@ button {
   justify-content: space-around;
   align-items: center;
   min-height: 78px;
+  flex-shrink: 0;
   border-radius: 25px;
   background: #ffffff25;
   border: 1px solid #ffffff25;
@@ -206,6 +276,11 @@ button {
   border: 0;
   background: #ffffff30;
   font-size: 25px;
+  transition: transform .2s;
+}
+
+.dock button:hover {
+  transform: scale(1.12);
 }
 
 .indicator {
@@ -216,6 +291,7 @@ button {
   border-radius: 10px;
   background: white;
   margin: 16px auto 0;
+  flex-shrink: 0;
 }
 
 .app-screen {
@@ -226,16 +302,31 @@ button {
   border-radius: 25px 25px 0 0;
   overflow: auto;
   padding-bottom: 35px;
+  animation: appOpen .22s ease-out;
+}
+
+@keyframes appOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .app-header {
   position: sticky;
   top: 0;
+  z-index: 3;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 18px 20px;
   background: #f5f6faee;
   border-bottom: 1px solid #ddd;
+  backdrop-filter: blur(20px);
 }
 
 .app-header button {
@@ -255,6 +346,11 @@ button {
   padding: 18px;
   margin-bottom: 13px;
   box-shadow: 0 3px 15px #17204410;
+  border: 1px solid #e8eaf0;
+}
+
+.app-card h2 {
+  color: #171923;
 }
 
 .app-card p {
@@ -262,8 +358,80 @@ button {
   line-height: 1.5;
 }
 
-.app-screen .indicator {
-  background: #222;
+.app-input,
+.app-textarea,
+.app-select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5d9e3;
+  border-radius: 12px;
+  margin: 7px 0;
+  color: #222;
+  background: white;
+}
+
+.app-textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.app-button {
+  background: #2867db;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 12px;
+  margin: 5px 4px 5px 0;
+  border: 0;
+}
+
+.app-button.secondary {
+  background: #e8edf7;
+  color: #222;
+}
+
+.calc-display {
+  background: #e9edf5;
+  color: #111;
+  font-size: 36px;
+  padding: 22px;
+  border-radius: 15px;
+  text-align: right;
+  margin-bottom: 12px;
+  min-height: 85px;
+  overflow-wrap: anywhere;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.calc-grid button {
+  height: 58px;
+  border-radius: 15px;
+  background: #e5e9f1;
+  color: #222;
+  font-size: 20px;
+  border: 0;
+}
+
+.calc-grid button.operator {
+  background: #2867db;
+  color: white;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .control {
@@ -274,7 +442,7 @@ button {
   width: min(390px, calc(100% - 24px));
   padding: 20px;
   border-radius: 25px;
-  background: #202a42eF;
+  background: #202a42ef;
   border: 1px solid #ffffff40;
   backdrop-filter: blur(30px);
   box-shadow: 0 15px 40px #0005;
@@ -310,7 +478,8 @@ button {
   text-align: left;
 }
 
-.control-grid button.selected {
+.control-grid button.selected,
+.control-grid button.active {
   background: #397fdf;
 }
 
@@ -346,12 +515,50 @@ button {
   z-index: 20;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 650px) {
+  .apps {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px 12px;
+  }
+
   .home {
-    max-width: 1000px;
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .home {
+    max-width: 1100px;
     margin: auto;
     left: 0;
     right: 0;
   }
+
+  .apps {
+    grid-template-columns: repeat(6, 1fr);
+  }
 }
 
+@media (max-width: 450px) {
+  .home {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .widgets {
+    gap: 8px;
+  }
+
+  .widget {
+    padding: 11px;
+  }
+
+  .apps {
+    gap: 17px 4px;
+  }
+
+  .apps button {
+    font-size: 10px;
+  }
+}
