@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
 <title>N1XRoS</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
@@ -42,13 +43,21 @@
     <div class="widget">
       <small>WILLKOMMEN</small>
       <h3>Welcome to N1XRoS</h3>
-      <span>Version 1.0</span>
+      <span>Version 2.0</span>
     </div>
   </div>
+
+  <input
+    type="search"
+    id="app-search"
+    placeholder="🔍 Apps suchen ..."
+    autocomplete="off"
+  >
 
   <h3 class="section-title">DEINE APPS</h3>
 
   <div class="apps" id="app-grid">
+
     <button data-app="phone"><i class="green">☎</i>Telefon</button>
     <button data-app="messages"><i class="green">●</i>Nachrichten</button>
     <button data-app="photos"><i class="multi">✿</i>Fotos</button>
@@ -61,6 +70,26 @@
     <button data-app="music"><i class="pink">♫</i>Musik</button>
     <button data-app="clock"><i class="dark">◷</i>Uhr</button>
     <button data-app="files"><i class="blue">▣</i>Dateien</button>
+
+    <button data-app="weather"><i class="blue">☀</i>Wetter</button>
+    <button data-app="maps"><i class="green">⌖</i>Karten</button>
+    <button data-app="mail"><i class="blue">✉</i>Mail</button>
+    <button data-app="youtube"><i class="red">▶</i>YouTube</button>
+    <button data-app="calculator2"><i class="dark">％</i>Prozent</button>
+    <button data-app="contacts"><i class="blue">♙</i>Kontakte</button>
+    <button data-app="reminders"><i class="orange">☑</i>Erinnerungen</button>
+    <button data-app="health"><i class="pink">♡</i>Gesundheit</button>
+    <button data-app="wallet"><i class="dark">▣</i>Wallet</button>
+    <button data-app="store"><i class="blue">A</i>App Store</button>
+    <button data-app="tv"><i class="dark">▣</i>TV</button>
+    <button data-app="podcasts"><i class="purple">◉</i>Podcasts</button>
+    <button data-app="translate"><i class="blue">文</i>Übersetzer</button>
+    <button data-app="games"><i class="purple">🎮</i>Spiele</button>
+    <button data-app="news"><i class="red">▤</i>News</button>
+    <button data-app="shortcuts"><i class="orange">⚡</i>Kurzbefehle</button>
+    <button data-app="voice"><i class="red">🎙</i>Diktiergerät</button>
+    <button data-app="support"><i class="gray">?</i>Support</button>
+
   </div>
 
   <div class="dock">
@@ -87,18 +116,22 @@
     <h2>Kontrollzentrum</h2>
     <button id="control-close">✕</button>
   </div>
+
   <div class="control-grid">
     <button data-toggle="WLAN">⌁ WLAN</button>
     <button data-toggle="Bluetooth">ᛒ Bluetooth</button>
     <button data-toggle="Flugmodus">✈ Flugmodus</button>
     <button data-toggle="Fokus">☾ Fokus</button>
   </div>
+
   <label>Helligkeit
     <input id="brightness" type="range" min="50" max="120" value="100">
   </label>
+
   <label>Lautstärke
-    <input type="range" min="0" max="100" value="65">
+    <input id="volume" type="range" min="0" max="100" value="65">
   </label>
+
   <button id="control-settings">Einstellungen</button>
 </section>
 
