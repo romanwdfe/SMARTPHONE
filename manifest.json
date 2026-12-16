@@ -1,1 +1,11 @@
 
+{
+  "name": "N1XRoS",
+  "short_name": "N1XRoS",
+  "description": "Your own browser operating system",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10152b",
+  "theme_color": "#10152b"
+}
+
